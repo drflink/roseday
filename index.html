@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My bacchu puntu bhuntu bubu🌹</title>
+
+<style>
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+body {
+  margin: 0; min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; transition: background 2s ease;
+}
+
+body.dark { background: radial-gradient(circle at top, #4a0404, #000); }
+
+/* ROSE BLOOM POPUP */
+#rose-popup {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.95);
+  display: none; align-items: center; justify-content: center;
+  z-index: 1000; flex-direction: column; color: white;
+}
+
+.blooming-rose {
+  font-size: 150px;
+  animation: bloom 2.5s ease-out forwards;
+}
+
+@keyframes bloom {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  60% { transform: scale(1.4) rotate(10deg); }
+  100% { transform: scale(1.1) rotate(0deg); opacity: 1; }
+}
+
+/* CARD STYLING */
+.card {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 30px; border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  max-width: 400px; width: 92%; text-align: center;
+  z-index: 10; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gif-container { width: 100%; border-radius: 20px; overflow: hidden; margin-bottom: 20px; background: #fff5f5; min-height: 200px; display: flex; align-items: center; justify-content: center;}
+.gif-container img { width: 100%; height: auto; display: block; border-radius: 15px; }
+
+h1 { color: #d00000; font-size: 1.8rem; margin: 10px 0; }
+p { color: #555; font-size: 1.1rem; line-height: 1.5; }
+
+.buttons { margin-top: 30px; position: relative; height: 60px; }
+button { padding: 15px 40px; font-size: 1.1rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+#yes { background: #d00000; color: white; animation: pulse 1.5s infinite; box-shadow: 0 5px 15px rgba(208, 0, 0, 0.4); }
+#no { background: #f0f0f0; color: #888; position: absolute; left: 50%; transform: translateX(10px); }
+
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+.final-screen { display: none; }
+
+#fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+.rose-float { position: fixed; bottom: -50px; pointer-events: none; animation: floatUp linear infinite; z-index: 5; font-size: 25px; }
+
+@keyframes floatUp { to { transform: translateY(-125vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div id="rose-popup">
+  <div class="blooming-rose">🌹</div>
+  <h2 style="margin-top:20px;">For My bacchu mayalu sanu cutieee</h2>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="card">
+  <div class="gif-container">
+    <img src="https://media3.giphy.com/media/Vr9v03pX4cJmMx2yD8/giphy.gif" alt="Teddy Rose 1">
+  </div>
+  <h1>Happy Rose Day boobieeee 🌹</h1>
+  <p>To the most beautiful rose in my life... Will you accept these roses? "PLEASE ACCEPT" ❤️</p>
+  <div class="buttons">
+    <button id="yes">Yes 🌹</button>
+    <button id="no">No 🙃</button>
+  </div>
+</div>
+
+<div class="card final-screen" id="final-screen">
+  <div class="gif-container">
+    <img src="https://media.giphy.com/media/ROp9DLlKBVmlet2ocr/giphy.gif" alt="Teddy Big Bouquet">
+  </div>
+  <h1>I Love You So Much❤️❤️❤️❤️</h1>
+  <p>I wish I could teleport to you right now and give you a real hug but until then let these digital roses keep you warm. </p>
+  <h2 style="color: #d00000; margin-top: 15px;">Happy Rose Day mero puntuu bhuntuu cutiee🌹✨</h2>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const finalScreen = document.getElementById("final-screen");
+const popup = document.getElementById("rose-popup");
+
+// Runaway "No" Button logic
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// "Yes" Button logic
+yesBtn.addEventListener("click", () => {
+  popup.style.display = "flex";
+  setTimeout(() => {
+    popup.style.display = "none";
+    document.body.classList.add("dark");
+    card.style.display = "none";
+    finalScreen.style.display = "block";
+    startFireworks();
+    setInterval(createRose, 150); // Speed up rose rain
+  }, 3000);
+});
+
+// Floating elements logic
+function createRose() {
+  const el = document.createElement("div");
+  el.className = "rose-float";
+  const types = ["🌹", "💖", "✨", "❤️"];
+  el.innerHTML = types[Math.floor(Math.random() * types.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = Math.random() * 20 + 20 + "px";
+  el.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+setInterval(createRose, 500);
+
+// Fireworks logic
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener("resize", resize); resize();
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x; this.y = y; this.color = color;
+    this.velocity = { x: (Math.random() - 0.5) * 10, y: (Math.random() - 0.5) * 10 };
+    this.alpha = 1; this.friction = 0.95;
+  }
+  draw() { ctx.globalAlpha = this.alpha; ctx.beginPath(); ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2); ctx.fillStyle = this.color; ctx.fill(); }
+  update() { this.velocity.x *= this.friction; this.velocity.y *= this.friction; this.x += this.velocity.x; this.y += this.velocity.y; this.alpha -= 0.01; }
+}
+
+function startFireworks() {
+  setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * (canvas.height / 2);
+    const color = `hsl(${Math.random() * 30 + 340}, 100%, 60%)`;
+    for (let i = 0; i < 40; i++) particles.push(new Particle(x, y, color));
+  }, 300);
+  animate();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => { if (p.alpha > 0) { p.update(); p.draw(); } else { particles.splice(i, 1); } });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
